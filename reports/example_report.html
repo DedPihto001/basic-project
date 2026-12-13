@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Концепция дизайна по диалогу</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 17mm 18mm;
+      @bottom-left {
+        content: "AI Client Report Generator";
+        color: #7a8492;
+        font-size: 8pt;
+      }
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        color: #7a8492;
+        font-size: 8pt;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #263248;
+      font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+    }
+    header {
+      border-top: 4px solid #ef7d6b;
+      border-bottom: 1px solid #dce1e8;
+      padding: 7mm 0 6mm;
+      margin-bottom: 7mm;
+    }
+    .eyebrow {
+      color: #d65f50;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 1.4pt;
+      text-transform: uppercase;
+      margin-bottom: 3mm;
+    }
+    h1 {
+      margin: 0;
+      max-width: 165mm;
+      color: #14233c;
+      font-size: 23pt;
+      line-height: 1.18;
+      font-weight: 700;
+    }
+    .subtitle { margin: 3mm 0 0; color: #687487; font-size: 10pt; }
+    h2 {
+      margin: 0 0 3mm;
+      color: #14233c;
+      font-size: 12pt;
+      line-height: 1.3;
+      page-break-after: avoid;
+    }
+    section { margin: 0 0 7mm; }
+    .lead {
+      margin: 0;
+      border-left: 3px solid #ef7d6b;
+      padding-left: 4mm;
+      font-size: 11pt;
+    }
+    table { width: 100%; max-width: 100%; border-collapse: collapse; }
+    .meta { margin-bottom: 7mm; font-size: 9.5pt; }
+    .meta td { padding: 2.3mm 1mm; border-bottom: 1px solid #e5e9ee; vertical-align: top; }
+    .meta td:first-child { width: 31%; color: #687487; }
+    .meta td:last-child { font-weight: 600; }
+    .two-columns td { width: 50%; vertical-align: top; }
+    .two-columns td:first-child { padding-right: 5mm; }
+    .two-columns td:last-child { padding-left: 5mm; border-left: 1px solid #dce1e8; }
+    ul { margin: 0; padding-left: 5mm; }
+    li { margin: 0 0 2.2mm; padding-left: 1mm; }
+    li::marker { color: #d65f50; }
+    figure {
+      margin: 0 0 7mm;
+      max-width: 100%;
+      page-break-inside: avoid;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: 91mm;
+      object-fit: cover;
+      border: 1px solid #dce1e8;
+    }
+    figcaption { margin-top: 2mm; color: #687487; font-size: 8.5pt; }
+    .prompt {
+      border-top: 1px solid #dce1e8;
+      padding-top: 4mm;
+      page-break-inside: avoid;
+    }
+    .prompt p {
+      margin: 0;
+      padding: 3mm 4mm;
+      background: #f4f6f8;
+      color: #4d5a6e;
+      font-size: 8.5pt;
+      overflow-wrap: break-word;
+    }
+    .note {
+      margin-top: 8mm;
+      padding-top: 3mm;
+      border-top: 1px solid #dce1e8;
+      color: #7a8492;
+      font-size: 8pt;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Дизайн-отчёт / AI</div>
+    <h1>Дизайн и разработка лендинга для спешелти-кофейни</h1>
+    <p class="subtitle">Концепция дизайна по диалогу</p>
+  </header>
+
+  <table class="meta" aria-label="Основные сведения">
+    <tr><td>Клиент</td><td>Кофейня «Северный свет»</td></tr>
+    <tr><td>Дата формирования</td><td>13.12.2026 17:04</td></tr>
+    <tr><td>Настроение клиента</td><td>Заинтересованность и конструктивный настрой</td></tr>
+    <tr><td>Желаемые сроки</td><td>Первая версия — до 25 декабря 2026 г.</td></tr>
+    <tr><td>Бюджет</td><td>До 120 000 ₽</td></tr>
+  </table>
+
+  <section>
+    <h2>Основной запрос</h2>
+    <p class="lead">Клиенту нужен адаптивный одностраничный сайт с меню и ценами, историей команды, фотографиями интерьера, картой и формой предзаказа. Перед вёрсткой необходимо подготовить прототип и две визуальные концепции.</p>
+  </section>
+
+  
+  <figure>
+    <img src="file:///C:/Users/User/Documents/kimi/tasks/2026-12-13/16-42-46-7d145dde/basic-project/assets/ai_design_concept.png" alt="Сгенерированная ИИ концепция дизайна сайта">
+    <figcaption>Рис. 1. Визуальная концепция, сгенерированная ИИ по результатам диалога.</figcaption>
+  </figure>
+  
+
+  <table class="two-columns">
+    <tr>
+      <td>
+        <h2>Основные пожелания</h2>
+        
+        <ul>
+          <li>Тёплая минималистичная стилистика без стокового вида.</li><li>Тёмно-синий и коралловый цвета.</li><li>Меню, история команды, интерьер, карта и форма предзаказа.</li>
+        </ul>
+        
+      </td>
+      <td>
+        <h2>Следующие шаги</h2>
+        <ul>
+          <li>Подготовить прототип лендинга и две визуальные концепции.</li><li>Согласовать выбранное направление с клиентом.</li><li>После согласования приступить к адаптивной вёрстке.</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  
+  <section class="prompt">
+    <h2>Промпт для генерации изображения</h2>
+    <p>Широкая editorial-иллюстрация современного дизайна сайта кофейни: объёмный интерфейс браузера над рабочим столом дизайнера, прозрачные панели и сетка прототипа, тёмно-синий и коралловый цвета, мягкий студийный свет, современный сдержанный 3D-стиль, без людей, текста, логотипов и водяных знаков.</p>
+  </section>
+  
+
+  <p class="note">Отчёт сформирован автоматически из текста диалога. Перед отправкой клиенту проверьте извлечённые данные и сгенерированную визуализацию.</p>
+</body>
+</html>
