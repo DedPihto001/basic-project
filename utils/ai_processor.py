@@ -7,7 +7,7 @@ import json
 import logging
 import os
 import re
-from typing import Any
+from typing import Any, TypedDict, cast
 
 from dotenv import load_dotenv
 from openai import OpenAI, OpenAIError
@@ -16,6 +16,21 @@ from .errors import AIProcessingError
 
 load_dotenv()
 logger = logging.getLogger(__name__)
+
+
+class ReportData(TypedDict):
+    """Контракт структурированных данных, передаваемых между этапами."""
+
+    client_name: str
+    topic: str
+    main_request: str
+    mood: str
+    next_steps: list[str]
+    deadline: str
+    budget: str
+    wishes: list[str]
+    image_prompt: str
+
 
 STRING_FIELDS = (
     "client_name",
@@ -47,7 +62,7 @@ SYSTEM_PROMPT = """
 }
 """.strip()
 
-_DEMO_REPORT = {
+_DEMO_REPORT: ReportData = {
     "client_name": "Кофейня «Северный свет»",
     "topic": "Дизайн и разработка лендинга для спешелти-кофейни",
     "main_request": (
@@ -77,7 +92,7 @@ _DEMO_REPORT = {
 }
 
 
-def get_demo_report(report_type: str = "client") -> dict[str, Any]:
+def get_demo_report(report_type: str = "client") -> ReportData:
     """Возвращает воспроизводимые данные для локальной демонстрации без API."""
     if report_type not in {"client", "design"}:
         raise AIProcessingError(f"Неизвестный тип отчёта: {report_type}")
@@ -107,7 +122,7 @@ def extract_json(content: str) -> dict[str, Any]:
     return parsed
 
 
-def validate_report_data(data: dict[str, Any]) -> dict[str, Any]:
+def validate_report_data(data: dict[str, Any]) -> ReportData:
     """Проверяет контракт данных и возвращает нормализованную копию."""
     if not isinstance(data, dict):
         raise AIProcessingError("Данные отчёта должны быть JSON-объектом")
@@ -131,7 +146,7 @@ def validate_report_data(data: dict[str, Any]) -> dict[str, Any]:
 
     if not normalized["next_steps"]:
         normalized["next_steps"] = ["Уточнить следующие шаги с клиентом."]
-    return normalized
+    return cast(ReportData, normalized)
 
 
 def process_dialog_with_ai(
@@ -139,7 +154,7 @@ def process_dialog_with_ai(
     *,
     client: Any | None = None,
     model: str | None = None,
-) -> dict[str, Any]:
+) -> ReportData:
     """Передаёт диалог в OpenAI-совместимую LLM и возвращает проверенный JSON."""
     if not text or not text.strip():
         raise AIProcessingError("Текст диалога пуст")

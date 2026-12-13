@@ -32,6 +32,7 @@ basic-project/
 │   └── report_template.html
 ├── tests/
 │   ├── test_ai_processor.py
+│   ├── test_image_generator.py
 │   └── test_pdf_generator.py
 ├── utils/
 │   ├── ai_processor.py           # LLM, JSON, валидация
@@ -156,7 +157,9 @@ python main.py examples/design_dialog.txt --report-type design --image assets/ai
 python -m unittest discover -s tests -v
 ```
 
-Проверяются разбор JSON, валидация, mocked-ответ LLM, экранирование HTML, обработка отсутствующего изображения и реальное создание PDF через WeasyPrint.
+Проверяются разбор JSON, валидация, mocked-ответы LLM и Images API (base64 и URL), экранирование HTML, обработка отсутствующего изображения и реальное создание PDF через WeasyPrint. Тесты не выполняют сетевых запросов: ответы OpenAI и скачивание изображения замокированы.
+
+В `.gitignore` исключены `.env`, рабочие логи и новые сгенерированные отчёты. В репозитории сохраняются только `.gitkeep` и демонстрационные `example_report.pdf` / `example_report.html`. Для данных отчёта объявлен `ReportData` (`TypedDict`), а `run()` аннотирован как `run(args: argparse.Namespace) -> Path`.
 
 Пример проверки обработки ошибки:
 

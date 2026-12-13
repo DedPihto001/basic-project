@@ -1,12 +1,26 @@
+# Секреты и локальное окружение
 .env
 .venv/
 venv/
+
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
-logs/*.log
-reports/report_*.pdf
-reports/report_*.html
+
+# Рабочие логи: оставляем только маркер каталога
+logs/*
+!logs/.gitkeep
+
+# Новые отчёты не коммитим; демонстрационный пример остаётся в репозитории
+reports/*
+!reports/.gitkeep
+!reports/example_report.pdf
+!reports/example_report.html
+
+# Автоматически созданные варианты изображений
+assets/ai_image_*.png
+
 .DS_Store
 Thumbs.db

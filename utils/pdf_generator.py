@@ -5,11 +5,9 @@ from __future__ import annotations
 import logging
 from datetime import datetime
 from pathlib import Path
-from typing import Any
-
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .ai_processor import validate_report_data
+from .ai_processor import ReportData, validate_report_data
 from .errors import PDFGenerationError
 
 logger = logging.getLogger(__name__)
@@ -22,7 +20,7 @@ jinja_env = Environment(
 
 
 def render_report_html(
-    data: dict[str, Any],
+    data: ReportData,
     *,
     report_type: str = "client",
     image_path: str | Path | None = None,
@@ -55,7 +53,7 @@ def render_report_html(
 
 
 def generate_pdf(
-    data: dict[str, Any],
+    data: ReportData,
     *,
     report_type: str = "client",
     image_path: str | Path | None = None,
