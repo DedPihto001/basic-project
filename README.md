@@ -106,12 +106,17 @@ python main.py examples/client_dialog.txt --report-type client --demo
 3. При необходимости измените модели и размер изображения.
 
 ```env
-OPENAI_API_KEY=ваш_ключ
-OPENAI_TEXT_MODEL=gpt-4o-mini
-OPENAI_IMAGE_MODEL=gpt-image-1
+OPENAI_API_KEY=ваш_ключ_ProxyAPI
+OPENAI_BASE_URL=https://api.proxyapi.ru/v1
+OPENAI_TEXT_MODEL=openai/gpt-4o-mini
+OPENAI_IMAGE_MODEL=openai/gpt-image-1
 OPENAI_IMAGE_SIZE=1536x1024
 OPENAI_IMAGE_QUALITY=medium
 ```
+
+Пример использует единый API ProxyAPI. Прежний адрес `https://api.proxyapi.ru/openai/v1` и другие старые варианты не применяются. Ключ остаётся прежним, пути `/chat/completions` и `/images/generations` клиент формирует автоматически. Полные идентификаторы с префиксом `openai/` соответствуют рекомендациям ProxyAPI. Инструкция по миграции: <https://proxyapi.ru/docs/migration>.
+
+Для прямого обращения к OpenAI оставьте `OPENAI_BASE_URL` пустым и используйте идентификаторы без префикса: `gpt-4o-mini` и `gpt-image-1`.
 
 Клиентский отчёт без изображения:
 
@@ -125,7 +130,7 @@ python main.py examples/client_dialog.txt --report-type client
 python main.py examples/design_dialog.txt --report-type design
 ```
 
-Для OpenAI-совместимого прокси дополнительно задайте `OPENAI_BASE_URL`. Названия моделей, поддерживаемые размеры и параметр `quality` должны соответствовать возможностям выбранного API. Генерация текста и особенно изображений может быть платной.
+Названия моделей, поддерживаемые размеры и параметр `quality` должны соответствовать возможностям выбранного API. Генерация текста и особенно изображений может быть платной.
 
 Готовое изображение можно передать явно, тогда Images API не вызывается:
 
